@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Taschenrechner</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #b8a99a;
+}
+
+.rechner {
+  width: 300px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #222;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 65px);
+  gap: 10px;
+}
+
+#anzeige {
+  grid-column: 1 / 5;
+  height: 55px;
+  font-size: 28px;
+  text-align: right;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  width: 65px;
+  height: 65px;
+  font-size: 24px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.z1 { background: red; color: white; }
+.z2 { background: orange; }
+.z3 { background: yellow; }
+.z4 { background: green; color: white; }
+.z5 { background: blue; color: white; }
+.z6 { background: purple; color: white; }
+.z7 { background: pink; }
+.z8 { background: cyan; }
+.z9 { background: brown; color: white; }
+.z0 { background: lime; }
+
+.op {
+  background: #555;
+  color: white;
+}
+
+.clear {
+  background: black;
+  color: white;
+}
+
+.gleich {
+  background: white;
+  color: black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="rechner">
+  <input type="text" id="anzeige" readonly>
+
+  <button class="z7" onclick="eingabe('7')">7</button>
+  <button class="z8" onclick="eingabe('8')">8</button>
+  <button class="z9" onclick="eingabe('9')">9</button>
+  <button class="op" onclick="eingabe('/')">÷</button>
+
+  <button class="z4" onclick="eingabe('4')">4</button>
+  <button class="z5" onclick="eingabe('5')">5</button>
+  <button class="z6" onclick="eingabe('6')">6</button>
+  <button class="op" onclick="eingabe('*')">×</button>
+
+  <button class="z1" onclick="eingabe('1')">1</button>
+  <button class="z2" onclick="eingabe('2')">2</button>
+  <button class="z3" onclick="eingabe('3')">3</button>
+  <button class="op" onclick="eingabe('-')">−</button>
+
+  <button class="z0" onclick="eingabe('0')">0</button>
+  <button class="clear" onclick="loeschen()">C</button>
+  <button class="gleich" onclick="berechnen()">=</button>
+  <button class="op" onclick="eingabe('+')">+</button>
+</div>
+
+<script>
+function eingabe(wert) {
+  document.getElementById("anzeige").value += wert;
+}
+
+function loeschen() {
+  document.getElementById("anzeige").value = "";
+}
+
+function berechnen() {
+  try {
+    document.getElementById("anzeige").value = eval(document.getElementById("anzeige").value);
+  } catch {
+    document.getElementById("anzeige").value = "Fehler";
+  }
+}
+</script>
+
+</body>
+</html>
